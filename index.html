@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Horizonte de cristal · Instalación</title>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700&family=Outfit:wght@300;400;600&family=Rubik+Puddles&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Transmedia ampliada a 8 pasos: fondos 5 a 8 (poné las imágenes en data/) */
+    :root{
+      --bg-t5:url(data/cueva-transmedia-5.png);
+      --bg-t6:url(data/cueva-transmedia-6.png);
+      --bg-t7:url(data/cueva-transmedia-7.png);
+      --bg-t8:url(data/cueva-transmedia-8.png);
+    }
+    #trans .bgs div:nth-child(1){background-image:var(--bg-t1),radial-gradient(circle at 20% 80%,#0f6b7a,var(--deep))}
+    #trans .bgs div:nth-child(2){background-image:var(--bg-t2),radial-gradient(circle at 70% 30%,#5b3fc0,var(--deep))}
+    #trans .bgs div:nth-child(3){background-image:var(--bg-t3),radial-gradient(circle at 30% 30%,#2868c6,var(--deep))}
+    #trans .bgs div:nth-child(4){background-image:var(--bg-t4),radial-gradient(circle at 80% 70%,#c9661a,var(--deep))}
+    #trans .bgs div:nth-child(5){background-image:var(--bg-t5),radial-gradient(circle at 20% 30%,#2a8fc4,var(--deep))}
+    #trans .bgs div:nth-child(6){background-image:var(--bg-t6),radial-gradient(circle at 75% 75%,#7a4fd0,var(--deep))}
+    #trans .bgs div:nth-child(7){background-image:var(--bg-t7),radial-gradient(circle at 30% 70%,#3f3381,var(--deep))}
+    #trans .bgs div:nth-child(8){background-image:var(--bg-t8),radial-gradient(circle at 70% 25%,#b3406a,var(--deep))}
+    .tl li{padding-bottom:1rem}
+    .tl li button{font-size:1.2rem}
+    /* Tarjetas con video / foto */
+    .cd .med{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;background:#000}
+    .cd:not(.act) .med{pointer-events:none}
+    .cd small{z-index:2;text-shadow:0 1px 6px #000c;color:#fff}
+    .cd .n{z-index:2;text-shadow:0 1px 8px #000a}
+    .cd .art{z-index:0}
+    /* Imágenes de los fragmentos */
+    .shard img.sm{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px;margin-bottom:1rem}
+    /* Fondos de Comida, Electricidad y Gravedad con las fotos de muestra */
+    :root{--bg-t4:url(data/comida-muestra.jpg);--bg-t5:url(data/electricidad-muestra.jpg);--bg-t6:url(data/gravedad-muestra.jpg)}
+    /* ===== Transmedia más compacta: línea de tiempo solo con circulitos ===== */
+    #trans{min-height:0;padding-block:clamp(2.5rem,5vw,4rem)}
+    .glass{padding:clamp(1rem,2.5vw,1.8rem) 0 clamp(1rem,2.5vw,1.8rem) clamp(1rem,2.5vw,2rem)}
+    #trans .ttl{font-size:clamp(1.5rem,3vw,2.2rem);margin-bottom:1.2rem}
+    .tw{gap:1.2rem}
+    .tl{padding-left:2.6rem}
+    .tl::before{left:1rem;top:.7rem;bottom:.7rem}
+    .tl li{padding:.3rem 0 .7rem;min-height:1.4rem}
+    .tl li::before{left:-1.9rem;top:.55rem;width:12px;height:12px}
+    .tl li.act::before{left:-2.6rem;top:-.1rem;width:34px;height:34px;box-shadow:0 0 0 5px rgba(216,242,60,.25)}
+    .tl li button{position:relative;min-height:1.2rem;font-size:1.05rem}
+    .tl li button::after{content:"";position:absolute;left:-2.6rem;top:-.4rem;width:2.4rem;height:2.2rem}
+    .tl li:not(.act) button b{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+    .tl li p{font-size:.8rem;max-width:36ch}
+    .tl li.act p{margin-top:.5rem}
+    .stage{height:min(340px,48svh)}
+    .cd{width:min(60vw,240px)}
+    .cd .n{font-size:2.4rem}
+    .ctl{width:min(60vw,240px);margin-top:1rem}
+    .ctl button{width:40px;height:40px;font-size:1rem}
+    /* Fondo de nubes en todas las tarjetas de Transmedia */
+    #trans{position:relative;overflow:hidden}
+    /* Video de nubes como fondo en los pasos sin cristal (1, 2, 3, 7 y 8) */
+    #trans .bgs div{overflow:hidden}
+    #trans .bgs .nv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+    #trans .glass{position:relative;z-index:1}
+    /* Tarjetas: imagen entera con bordes oscuros que compensan el tamaño */
+    .cd{background:#05030f;overflow:hidden}
+    .cd .art{display:none}
+    .cd .med{object-fit:contain;background:#05030f}
+    /* El afiche: bordes blancos porque el fondo de la imagen es blanco */
+    .cd.blanco{background:#fff}
+    .cd.blanco .med{background:#fff}
+    .cd.blanco small{color:#222;text-shadow:none}
+    .cd.blanco .n{color:#0003;text-shadow:none}
+    /* Logo arriba a la izquierda */
+    .top .logo{display:flex;align-items:center;justify-self:start}
+    .top .logo img{display:block;height:clamp(38px,6vw,58px);width:auto}
+    /* ===== La muestra ===== */
+    #muestra{background:var(--abyss)}
+    .mu-intro{max-width:720px}
+    .mu-intro p{max-width:56ch}
+    .mu-hero,.mm{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--violet),var(--night))}
+    .mu-hero::before,.mm::before{content:attr(data-ph);position:absolute;inset:0;display:grid;place-items:center;padding:1rem;text-align:center;color:var(--lilac);font-size:.8rem;border:1px dashed var(--lilac);border-radius:inherit}
+    .mu-hero{margin:2.5rem 0 4.5rem;border-radius:24px;aspect-ratio:16/9}
+    .mu-hero img,.mm img,.mm video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:1;background:#000}
+    .mu-path{position:relative;display:grid;gap:clamp(2.5rem,6vw,5rem)}
+    .mu-path>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+    .mu-path>svg path{fill:none;stroke:rgba(145,210,244,.5);stroke-width:2;stroke-dasharray:2 9;stroke-linecap:round;vector-effect:non-scaling-stroke}
+    .stop{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(1.2rem,4vw,3rem);align-items:center}
+    .stop.rev{grid-template-columns:.9fr 1.1fr}
+    .stop.rev .mm{order:2}
+    .mm{aspect-ratio:4/3;border-radius:34px 8px 34px 8px}
+    .stop.rev .mm{border-radius:8px 34px 8px 34px}
+    .stop .nn{display:block;font:700 clamp(3rem,7vw,5rem) var(--f1);line-height:1;color:#ffffff1a}
+    .stop h3{font-size:clamp(1.1rem,2.4vw,1.6rem);margin:.2rem 0 .6rem}
+    .stop p{margin:0;max-width:38ch;font-size:.95rem}
+    .c-or{color:#ff9a3d;font-weight:600}
+    .c-vd{color:#7ddc6b;font-weight:600}
+    @media(max-width:760px){
+      .stop,.stop.rev{grid-template-columns:1fr}
+      .stop.rev .mm{order:0}
+      .mu-path>svg{display:none}
+    }
+    /* Videos de personas probando */
+    .pv-wrap{margin-top:clamp(3.5rem,8vw,6rem)}
+    .pv-wrap h3{font-size:clamp(1.3rem,3vw,2rem);margin-bottom:.5rem}
+    .pv-wrap p{max-width:52ch;margin:0 0 1.8rem}
+    .pv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem;align-items:start}
+    .pv{position:relative;margin:0;min-height:12rem;border-radius:20px;overflow:hidden;background:linear-gradient(135deg,var(--violet),var(--night))}
+    .pv::before{content:attr(data-ph);position:absolute;inset:0;display:grid;place-items:center;padding:1rem;text-align:center;color:var(--lilac);font-size:.8rem;border:1px dashed var(--lilac);border-radius:inherit}
+    .pv video{position:relative;z-index:1;display:block;width:100%;max-height:75svh;object-fit:contain;background:#000}
+    /* Cristales chicos y medianos: suben flotando en bucle */
+    .cr.up{
+      top:auto !important;bottom:-90px;
+      opacity:0;
+      animation:rise var(--tu,32s) ease-in-out var(--du,0s) 1 both;
+    }
+    @keyframes rise{
+      0%  {transform:translate(0,0) rotate(var(--r,0deg));opacity:0}
+      8%  {opacity:.9}
+      30% {transform:translate(var(--sx,40px),calc(var(--rise,900px)*-.3)) rotate(calc(var(--r,0deg) + 18deg))}
+      60% {transform:translate(calc(var(--sx,40px)*-.7),calc(var(--rise,900px)*-.6)) rotate(calc(var(--r,0deg) - 14deg))}
+      92% {opacity:.9}
+      100%{transform:translate(calc(var(--sx,40px)*.5),calc(var(--rise,900px)*-1)) rotate(calc(var(--r,0deg) + 28deg));opacity:0}
+    }
+    @media(prefers-reduced-motion:reduce){.cr.up{animation:none;opacity:.8;bottom:auto}}
+    #probaron{background:var(--abyss)}
+    #probaron p{max-width:52ch;margin:0 0 1.8rem}
+  </style>
+</head>
+<body>
+
+<!-- ============ HERO ============ -->
+<section id="hero">
+  <video id="v1" src="data/intro.mp4" poster="data/cueva-naranja.png" muted playsinline autoplay preload="auto"></video>
+  <video id="v2" src="data/loop.mp4" muted playsinline loop preload="auto"></video>
+
+  <nav class="top">
+    <a class="logo" href="#hero" aria-label="Horizonte de cristal"><img src="data/logo.png" alt="Horizonte de cristal"></a>
+    <div class="m">
+      <a href="#universo">Universo</a>
+      <a href="#trans">Transmedia</a>
+      <a href="#muestra">La muestra</a>
+      <a href="#frag">Fragmentos</a>
+      <a href="#team">Equipo</a>
+    </div>
+    <a class="enl" href="#links">Enlaces ↗</a>
+  </nav>
+
+  <div class="t">
+    <h1>Horizonte de <em>cristal</em></h1>
+    <p class="sub">Una cueva donde la luz late dentro de la piedra.<br>Entrá, tocá, escuchá.</p>
+    <a class="btn" href="#universo">Descender ↓</a>
+  </div>
+
+  <button id="skip" type="button">Saltar intro ›</button>
+</section>
+
+<!-- Estalactitas -->
+<div id="top-divider" aria-hidden="true"><img src="data/top.png" alt=""></div>
+
+<!-- ============ 01 · UNIVERSO ============ -->
+<section id="universo">
+  <div class="txt">
+    <span class="tag">01 · El universo</span>
+    <h2>Bajo la tierra,<br>la luz respira.</h2>
+    <p>Los cristales que sostienen la ciudad en las nubes se están apagando. Tres voluntarios, un explorador, un médico y un guardián, rompen el límite del cielo y descienden a una tierra salvaje donde la naturaleza y la energía cristalina se fusionaron, para asegurar la supervivencia de su mundo.</p>
+  </div>
+  <!-- cristales flotantes (reemplazables por PNG) -->
+</section>
+
+<!-- ============ 02 · DISCURSO ============ -->
+<section id="discurso">
+  <span class="tag">02 · Discurso</span>
+  <blockquote>“Para salvar lo que flota, hay que descender a la raíz.”</blockquote>
+  <p>Garantizamos la continuidad de la vida urbana a través de la exploración valiente y el rescate de recursos primordiales, y unimos el sacrificio humano con la autosuficiencia tecnológica y ecológica de la comunidad flotante.</p>
+  <img class="cr" src="data/diamante-grande.png" alt="" style="left:1%;bottom:0;--s:90px;--r:-5deg;--d:-5.9s;--t:7.4s">
+  <img class="cr" src="data/diamante-grande.png" alt="" style="right:2%;bottom:0;--s:100px;--r:8deg;--d:-5.0s;--t:6.6s">
+</section>
+
+<!-- ============ 03 · TRANSMEDIA ============ -->
+<section id="trans">
+  <div class="bgs" aria-hidden="true">
+    <div><video class="nv" src="data/nubes.mp4" autoplay muted loop playsinline></video></div>
+    <div><video class="nv" src="data/nubes.mp4" autoplay muted loop playsinline></video></div>
+    <div><video class="nv" src="data/nubes.mp4" autoplay muted loop playsinline></video></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div><video class="nv" src="data/nubes.mp4" autoplay muted loop playsinline></video></div>
+    <div><video class="nv" src="data/nubes.mp4" autoplay muted loop playsinline></video></div>
+  </div>
+  <div class="glass">
+  <h2 class="ttl">Transmedia</h2>
+
+  <div class="tw">
+    <ol class="tl" id="tl">
+      <li><button type="button" title="Invitación" aria-label="Invitación"><b>Invitación</b></button><p>Primer video: el Periodista, un reportero de la ciudad flotante, nos invita a conocer su mundo, una ciudad sobre las nubes nacida de una piedra que cayó del cielo. Así arrancó todo.</p></li>
+      <li><button type="button" title="Carteles" aria-label="Carteles"><b>Carteles</b></button><p>Después del primer video pegamos carteles en la calle para que la gente pudiera modificarlos y escribir sobre ellos. La historia dejó de ser solo nuestra.</p></li>
+      <li><button type="button" title="El aviso" aria-label="El aviso"><b>El aviso</b></button><p>Segundo video: el Periodista cuenta que los tres fragmentos de la piedra original se están reproduciendo y que van a empezar a aparecer de nuestro lado.</p></li>
+      <li><button type="button" title="Comida" aria-label="Comida"><b>Comida</b></button><p>Un video anunció que el Cristal del Sustento aparecería pasado mañana en Plaza Rocha. Dos días después, apareció.</p></li>
+      <li><button type="button" title="Electricidad" aria-label="Electricidad"><b>Electricidad</b></button><p>El Cristal de la Tormenta Atrapada, el que enciende la ciudad entera, apareció en Plaza San Martín dos días después de su video.</p></li>
+      <li><button type="button" title="Gravedad" aria-label="Gravedad"><b>Gravedad</b></button><p>El cristal violeta, el que permitió construir un hogar en el cielo, apareció en Plaza Moreno y cerró la serie de los tres fragmentos.</p></li>
+      <li><button type="button" title="Anuncio" aria-label="Anuncio"><b>Anuncio</b></button><p>Un último video avisó que el Periodista iba a traer parte de su cultura a nuestro mundo. Nos esperaban tres días después en la Fonseca de Bellas Artes.</p></li>
+      <li><button type="button" title="La feria" aria-label="La feria"><b>La feria</b></button><p>Hicimos la feria: vendimos cosas dulces y repartimos pulseritas y llaveritos con un QR que lleva al videojuego de las tres cuevas.</p></li>
+    </ol>
+
+    <div class="car">
+      <div class="stage" id="stage">
+        <article class="cd"><img class="med" src="data/invitacion.jpeg" data-fb="data/videos.jpg" alt="" onerror="if(this.dataset.fb){this.src=this.dataset.fb;this.removeAttribute('data-fb')}else{this.style.display='none'}"><small>Invitación</small><span class="n">01</span></article>
+        <article class="cd blanco"><img class="med" src="data/carteles.jpeg" data-fb="data/afiche.jpeg" alt="" onerror="if(this.dataset.fb){this.src=this.dataset.fb;this.removeAttribute('data-fb')}else{this.style.display='none'}"><small>Carteles</small><span class="n">02</span></article>
+        <article class="cd"><video class="med" src="data/video-2.mp4" poster="data/aviso.jpeg" controls playsinline preload="metadata" onerror="this.style.display='none'"></video><small>El aviso · video</small><span class="n">03</span></article>
+        <article class="cd"><video class="med" src="data/comida-video.mp4" poster="data/comida.jpeg" controls playsinline preload="metadata" onerror="this.style.display='none'"></video><small>Comida</small><span class="n">04</span></article>
+        <article class="cd"><video class="med" src="data/electricidad-video.mp4" poster="data/electricidad.jpeg" controls playsinline preload="metadata" onerror="this.style.display='none'"></video><small>Electricidad</small><span class="n">05</span></article>
+        <article class="cd"><video class="med" src="data/gravedad-video.mp4" poster="data/gravedad.jpeg" controls playsinline preload="metadata" onerror="this.style.display='none'"></video><small>Gravedad</small><span class="n">06</span></article>
+        <article class="cd"><video class="med" src="data/video-6.mp4" poster="data/anuncio.jpeg" controls playsinline preload="metadata" onerror="this.style.display='none'"></video><small>Anuncio · video</small><span class="n">07</span></article>
+        <article class="cd"><img class="med" src="data/feria.jpeg" alt="" onerror="this.style.display='none'"><small>La feria</small><span class="n">08</span></article>
+      </div>
+      <div class="ctl">
+        <button type="button" id="prev" aria-label="Anterior">‹</button>
+        <button type="button" id="next" aria-label="Siguiente">›</button>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- ============ 04 · LA MUESTRA ============ -->
+<section id="muestra">
+  <div class="mu-intro">
+    <span class="tag">04 · La muestra</span>
+    <h2>Sos un explorador más.</h2>
+    <p>Adentro de la cueva te esperan tres exploradores, y vos sos uno más. Sus voces te van guiando de a poco por el recorrido: lo que escuchás, lo que se ilumina y lo que olés te cuentan la historia mientras estás adentro de ella, no mirándola desde afuera.</p>
+  </div>
+
+  <figure class="mu-hero" data-ph="reemplazar: data/muestra fija.jpg">
+    <img src="data/muestra%20fija.jpg" alt="La muestra" onerror="this.style.display='none'">
+  </figure>
+
+  <div class="mu-path">
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M 28 0 C 28 12, 72 9, 72 25 S 28 38, 28 50 S 72 62, 72 75 S 28 88, 28 100"/>
+    </svg>
+
+    <div class="stop">
+      <div class="mm" data-ph="reemplazar: data/nubes.mp4"><video src="data/nubes.mp4" controls muted playsinline preload="metadata" onerror="this.style.display='none'"></video></div>
+      <div class="tx">
+        <span class="nn">01</span>
+        <h3>El techo de nubes</h3>
+        <p>Arriba, un techo de nubes se ilumina con cada voz. Cuando habla la exploradora, la luz se pinta de <span class="c-or">naranja</span>; cuando habla el explorador, se vuelve <span class="c-vd">verde</span>. Así sabés quién te habla, incluso sin mirar.</p>
+      </div>
+    </div>
+
+    <div class="stop rev">
+      <div class="mm" data-ph="reemplazar: data/flores.jpeg"><img src="data/flores.jpeg" alt="Flores colgadas" onerror="this.style.display='none'"></div>
+      <div class="tx">
+        <span class="nn">02</span>
+        <h3>Flores colgadas</h3>
+        <p>Del techo cuelgan flores que flotan sobre tu cabeza y le dan a la cueva un aire de jardín encantado, quieto y brillante. Para mirar de abajo hacia arriba.</p>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="mm" data-ph="reemplazar: data/olor.jpeg"><img src="data/olor.jpeg" alt="El aroma" onerror="this.style.display='none'"></div>
+      <div class="tx">
+        <span class="nn">03</span>
+        <h3>El aroma</h3>
+        <p>La cueva también se huele: tierra húmeda, plantas silvestres y un leve toque mineral. El olor es parte del descenso.</p>
+      </div>
+    </div>
+
+    <div class="stop rev">
+      <div class="mm" data-ph="reemplazar: data/sonido.mp4"><video src="data/sonido.mp4" controls muted playsinline preload="metadata" onerror="this.style.display='none'"></video></div>
+      <div class="tx">
+        <span class="nn">04</span>
+        <h3>El sonido ambiente</h3>
+        <p>Debajo de las voces suena la cueva misma: resonancias cristalinas y zumbidos graves que te hacen sentir adentro de la piedra.</p>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ============ 05 · FRAGMENTOS ============ -->
+<section id="frag">
+  <span class="tag">05 · Fragmentos</span>
+  <h2>Reuní las piezas.</h2>
+  <div class="shards">
+    <div class="shard"><img class="sm" src="data/comida-muestra.jpg" alt="Cristal naranja" onerror="this.style.display='none'"><b style="color:#ff9a3d">01</b><h3>Cristal naranja</h3><p>Alimento. Sabor dulce-cítrico intenso.</p></div>
+    <div class="shard"><img class="sm" src="data/gravedad-muestra.jpg" alt="Cristal morado" onerror="this.style.display='none'"><b style="color:var(--lilac)">02</b><h3>Cristal morado</h3><p>Gravedad. Dureza filosa y pesada.</p></div>
+    <div class="shard"><img class="sm" src="data/electricidad-muestra.jpg" alt="Núcleo eléctrico" onerror="this.style.display='none'"><b style="color:var(--sky)">03</b><h3>Núcleo eléctrico</h3><p>Electricidad. Traslúcido, vibrante, con sequedad metálica en el paladar.</p></div>
+  </div>
+</section>
+
+<!-- ============ 06 · ASÍ LA VIVIERON ============ -->
+<section id="probaron">
+  <span class="tag">06 · Así la vivieron</span>
+  <h2>Gente probando<br>la instalación.</h2>
+  <p>Durante la muestra vinieron personas, entraron a la cueva, escucharon las voces y probaron todo. Las grabamos.</p>
+  <div class="pv-grid">
+      <figure class="pv" data-ph="reemplazar: data/personas jugando.mp4"><video src="data/personas%20jugando.mp4" controls muted playsinline preload="metadata" onerror="this.style.display='none'"></video></figure>
+      <figure class="pv" data-ph="reemplazar: data/personas jugando2.mp4"><video src="data/personas%20jugando2.mp4" controls muted playsinline preload="metadata" onerror="this.style.display='none'"></video></figure>
+  </div>
+</section>
+
+<!-- ============ 07 · EQUIPO ============ -->
+<section id="team">
+  <span class="tag">07 · Equipo</span>
+  <h2>Quiénes lo hacemos.</h2>
+  <div class="tm">
+    <div><div class="av"></div><b>Florencia</b><br><small>Producción</small></div>
+    <div><div class="av"></div><b>Jaz</b><br><small>Diseño visual</small></div>
+    <div><div class="av"></div><b>Nayla</b><br><small>Ilustración</small></div>
+    <div><div class="av"></div><b>Lucas</b><br><small>Video</small></div>
+    <div><div class="av"></div><b>Vicki</b><br><small>Redes</small></div>
+    <div><div class="av"></div><b>Luciano</b><br><small>Software</small></div>
+    <div><div class="av"></div><b>Naza</b><br><small>Interactividad</small></div>
+    <div><div class="av"></div><b>Vladimir</b><br><small>Sonido</small></div>
+    <div><div class="av"></div><b>Mateo</b><br><small>Escenografía</small></div>
+    <div><div class="av"></div><b>Braian</b><br><small>Electrónica y maquetas</small></div>
+  </div>
+</section>
+
+<!-- ============ ENLACES ============ -->
+<section id="links">
+  <span class="tag">Enlaces</span>
+  <h2>Seguí la luz.</h2>
+  <div class="lk">
+    <a href="https://www.instagram.com/horizontedecristal.tdm3?lqvp=MW9oYmJ3ZTRvZ2prcg==" target="_blank" rel="noopener">Instagram · Horizonte de cristal ↗</a>
+    <a href="https://www.instagram.com/leo_horizonte?jplx=ZTR0aGtydXBqNjRh" target="_blank" rel="noopener">Instagram · Leo Horizonte ↗</a>
+    <a href="https://www.tiktok.com/@paraubrs6ua?_r=1" target="_blank" rel="noopener">TikTok · @paraubrs6ua ↗</a>
+    <a href="https://www.tiktok.com/@paula0949?_r=1" target="_blank" rel="noopener">TikTok · @paula0949 ↗</a>
+    <a href="https://www.tiktok.com/@vickyjqjwl4?_r=1" target="_blank" rel="noopener">TikTok · @vickyjqjwl4 ↗</a>
+    <a href="https://luchotesta.itch.io/expedicion-eter?i=1" target="_blank" rel="noopener">Jugar · Expedición Éter ↗</a>
+  </div>
+  <footer>© 2026 Horizonte de cristal</footer>
+</section>
+
+<script>
+  /* Intro -> loop */
+  const hero = document.getElementById('hero');
+  const v1 = document.getElementById('v1'), v2 = document.getElementById('v2');
+  let started = false;
+  function toLoop(){
+    if (started) return;
+    started = true;
+    v2.currentTime = 0;
+    const p = v2.play(); if (p && p.catch) p.catch(()=>{});
+    hero.classList.add('loop');
+    setTimeout(()=>{ v1.pause(); }, 1300);
+  }
+  v1.addEventListener('ended', toLoop);
+  v1.addEventListener('error', toLoop);
+  document.getElementById('skip').addEventListener('click', toLoop);
+
+  /* Transmedia: línea de tiempo + carrusel sincronizados */
+  const steps = [...document.querySelectorAll('#tl li')];
+  const cards = [...document.querySelectorAll('#stage .cd')];
+  let cur = 0;
+  const bgs = [...document.querySelectorAll('#trans .bgs div')];
+  function go(i){
+    cur = (i + cards.length) % cards.length;
+    steps.forEach((s,k)=>s.classList.toggle('act', k===cur));
+    bgs.forEach((b,k)=>b.classList.toggle('on', k===cur));
+    cards.forEach((c,k)=>{
+      const d = k - cur;
+      if (d!==0){ const v = c.querySelector('video.med'); if (v) v.pause(); }
+      c.classList.toggle('act', d===0);
+      c.style.transform = `translateX(${d*88}%) scale(${Math.max(.5,1-.18*Math.abs(d))})`;
+      c.style.opacity = d<0 ? 0 : (d===0 ? 1 : Math.max(.35, 1 - d*.3));
+      c.style.zIndex = 10 - Math.abs(d);
+    });
+  }
+  steps.forEach((s,k)=>s.querySelector('button').addEventListener('click',()=>go(k)));
+  cards.forEach((c,k)=>c.addEventListener('click',()=>go(k)));
+  document.getElementById('prev').onclick = ()=>go(cur-1);
+  document.getElementById('next').onclick = ()=>go(cur+1);
+  go(0);
+
+  /* Aparición al hacer scroll */
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window){
+    const io = new IntersectionObserver(es=>es.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    }),{threshold:.15});
+    document.querySelectorAll('#universo .txt,#discurso>:not(.cr),#trans .glass,#muestra .mu-intro,#muestra .mu-hero,#muestra .stop,#probaron>*,#frag>*,#team>*,#links>*').forEach((el,i)=>{
+      el.classList.add('rv'); io.observe(el);
+    });
+  }
+
+  /* Cristales chicos y medianos: suben en oleadas de 1, 2 y 3 */
+  (function(){
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const SMALL = 'data/diamante%20peque%C3%B1o.png', MID = 'data/diamante-mediano.png';
+    const pattern = [1,2,3];
+    const rnd = (a,b)=>a+Math.random()*(b-a);
+    const secs = ['universo','discurso'].map(id=>{
+      const el = document.getElementById(id);
+      return el && {el, vis:false, seeded:false, w:0};
+    }).filter(Boolean);
+
+    function crystal(sec, xPct, delayS, preFrac){
+      const mid = Math.random() < .45;
+      const el = document.createElement('img');
+      el.className = 'cr up';
+      el.alt = '';
+      el.src = mid ? MID : SMALL;
+      const tu = rnd(26, 40);
+      el.style.left = xPct.toFixed(1) + '%';
+      el.style.setProperty('--s', (mid ? rnd(50,70) : rnd(26,42)).toFixed(0) + 'px');
+      el.style.setProperty('--r', rnd(-25,25).toFixed(0) + 'deg');
+      el.style.setProperty('--sx', ((Math.random()<.5?-1:1)*rnd(30,80)).toFixed(0) + 'px');
+      el.style.setProperty('--tu', tu.toFixed(1) + 's');
+      el.style.setProperty('--du', (delayS - preFrac*tu).toFixed(1) + 's');
+      el.style.setProperty('--rise', (sec.el.offsetHeight + 180) + 'px');
+      el.addEventListener('animationend', ()=>el.remove());
+      sec.el.appendChild(el);
+    }
+    /* una oleada de n cristales: cada uno en una franja distinta y a distinta altura (escalonados) */
+    function wave(sec, n, preFrac){
+      const zones = [...Array(n).keys()].sort(()=>Math.random()-.5);
+      zones.forEach((z,i)=>{
+        const x = (z + rnd(.15,.85)) * (92/n) + 2;
+        crystal(sec, x, i * rnd(1.6,3.2), preFrac);
+      });
+    }
+    const io = new IntersectionObserver(es=>es.forEach(e=>{
+      const sec = secs.find(x=>x.el===e.target);
+      sec.vis = e.isIntersecting;
+      if (sec.vis && !sec.seeded){
+        sec.seeded = true;
+        /* arranque: ya hay cristales a distintas alturas */
+        wave(sec, 1, .75); wave(sec, 2, .5); wave(sec, 3, .25); wave(sec, 1, 0);
+      }
+    }),{threshold:.05});
+    secs.forEach(sec=>{ sec.idx = 0; io.observe(sec.el); });
+    setInterval(()=>{
+      secs.forEach(sec=>{
+        if (!sec.vis) return;
+        wave(sec, pattern[sec.idx % pattern.length], 0);
+        sec.idx++;
+      });
+    }, 7000);
+  })();
+</script>
+</body>
+</html>
