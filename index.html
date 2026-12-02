@@ -129,8 +129,7 @@
 
 <!-- ============ HERO ============ -->
 <section id="hero">
-  <video id="v1" src="data/intro.mp4" poster="data/cueva-naranja.png" muted playsinline autoplay preload="auto"></video>
-  <video id="v2" src="data/loop.mp4" muted playsinline loop preload="auto"></video>
+  <video id="v1" src="data/intro%282%29.mp4" poster="data/cueva-naranja.png" muted playsinline autoplay preload="auto"></video>
 
   <nav class="top">
     <a class="logo" href="#hero" aria-label="Horizonte de cristal"><img src="data/logo.png" alt="Horizonte de cristal"></a>
@@ -307,14 +306,14 @@
   <div class="tm">
     <div><div class="av"></div><b>Florencia</b><br><small>Producción</small></div>
     <div><div class="av"></div><b>Jaz</b><br><small>Diseño visual</small></div>
-    <div><div class="av"></div><b>Nayla</b><br><small>Ilustración</small></div>
-    <div><div class="av"></div><b>Lucas</b><br><small>Video</small></div>
+    <div><div class="av"></div><b>Naila</b><br><small>Ilustración</small></div>
+    <div><div class="av"></div><b>Luca</b><br><small>"Escenografía"</small></div>
     <div><div class="av"></div><b>Vicki</b><br><small>Redes</small></div>
     <div><div class="av"></div><b>Luciano</b><br><small>Software</small></div>
     <div><div class="av"></div><b>Naza</b><br><small>Interactividad</small></div>
     <div><div class="av"></div><b>Vladimir</b><br><small>Sonido</small></div>
     <div><div class="av"></div><b>Mateo</b><br><small>Escenografía</small></div>
-    <div><div class="av"></div><b>Braian</b><br><small>Electrónica y maquetas</small></div>
+    <div><div class="av"></div><b>Braian</b><br><small>Electrónica</small></div>
   </div>
 </section>
 
@@ -335,20 +334,29 @@
 
 <script>
   /* Intro -> loop */
-  const hero = document.getElementById('hero');
-  const v1 = document.getElementById('v1'), v2 = document.getElementById('v2');
-  let started = false;
-  function toLoop(){
-    if (started) return;
-    started = true;
-    v2.currentTime = 0;
-    const p = v2.play(); if (p && p.catch) p.catch(()=>{});
-    hero.classList.add('loop');
-    setTimeout(()=>{ v1.pause(); }, 1300);
+  /* Portada: el video se reproduce completo una vez y después repite en bucle sus últimos 5 segundos */
+  const v1 = document.getElementById('v1');
+  const LOOP_SECS = 5;
+  let loopStart = 0;
+  function calcLoop(){
+    if (isFinite(v1.duration)) loopStart = Math.max(0, v1.duration - LOOP_SECS);
   }
-  v1.addEventListener('ended', toLoop);
-  v1.addEventListener('error', toLoop);
-  document.getElementById('skip').addEventListener('click', toLoop);
+  function jumpToLoop(){
+    calcLoop();
+    v1.currentTime = loopStart;
+    const p = v1.play(); if (p && p.catch) p.catch(()=>{});
+  }
+  v1.loop = false;
+  v1.addEventListener('loadedmetadata', calcLoop);
+  v1.addEventListener('ended', jumpToLoop);
+  /* salto un instante antes del final para que el corte no se note */
+  (function tick(){
+    if (!v1.paused && isFinite(v1.duration) && v1.currentTime >= v1.duration - 0.08){
+      v1.currentTime = loopStart || Math.max(0, v1.duration - LOOP_SECS);
+    }
+    requestAnimationFrame(tick);
+  })();
+  document.getElementById('skip').addEventListener('click', jumpToLoop);
 
   /* Transmedia: línea de tiempo + carrusel sincronizados */
   const steps = [...document.querySelectorAll('#tl li')];
