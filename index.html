@@ -49,10 +49,14 @@
     .tl li:not(.act) button b{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
     .tl li p{font-size:.8rem;max-width:36ch}
     .tl li.act p{margin-top:.5rem}
-    .stage{height:min(340px,48svh)}
-    .cd{width:min(60vw,240px)}
-    .cd .n{font-size:2.4rem}
-    .ctl{width:min(60vw,240px);margin-top:1rem}
+    .stage{height:min(540px,70svh)}
+    .cd{width:min(70vw,360px)}
+    .cd .n{font-size:3.2rem}
+    .ctl{width:min(70vw,360px);margin-top:1rem}
+    @media(max-width:760px){
+      .stage{height:min(460px,62svh)}
+      .cd,.ctl{width:min(72vw,300px)}
+    }
     .ctl button{width:40px;height:40px;font-size:1rem}
     /* Fondo de nubes en todas las tarjetas de Transmedia */
     #trans{position:relative;overflow:hidden}
@@ -307,7 +311,7 @@
     <div><div class="av"></div><b>Florencia</b><br><small>Producción</small></div>
     <div><div class="av"></div><b>Jaz</b><br><small>Diseño visual</small></div>
     <div><div class="av"></div><b>Naila</b><br><small>Ilustración</small></div>
-    <div><div class="av"></div><b>Luca</b><br><small>"Escenografía</small></div>
+    <div><div class="av"></div><b>Luca</b><br><small>Escenografía</small></div>
     <div><div class="av"></div><b>Vicki</b><br><small>Redes</small></div>
     <div><div class="av"></div><b>Luciano</b><br><small>Software</small></div>
     <div><div class="av"></div><b>Naza</b><br><small>Interactividad</small></div>
